@@ -104,7 +104,30 @@ SELECT *
 FROM employee_salary 
 WHERE salary > (SELECT salary FROM employee_salary WHERE first_name IN('jerry'));
 
-
-SELECT *,(SELECT salary FROM employee_salary WHERE demo.employee_id = employee_id) AS salary
+SELECT gender, AVG(salary),MIN(salary),MAX(salary),COUNT(gender) FROM 
+(SELECT *,(SELECT salary FROM employee_salary WHERE demo.employee_id = employee_id) AS salary
 FROM employee_demographics demo
-ORDER BY gender;
+ORDER BY gender) t
+GROUP BY gender;
+
+-- CTE'S(common table expression)
+WITH CTE_example AS
+(
+SELECT gender, AVG(salary),MIN(salary),MAX(salary),COUNT(gender) FROM 
+-- a temp table was created with an alias of "t" it shows all columns from demographics and salary column
+	(SELECT *,(SELECT salary FROM employee_salary WHERE demo.employee_id = employee_id) AS salary
+	FROM employee_demographics demo
+	ORDER BY gender) ts
+GROUP BY gender
+)
+SELECT *
+FROM CTE_example;
+
+SELECT *
+FROM employee_demographics
+WHERE employee_id IN
+(
+    SELECT employee_id
+    FROM employee_salary
+    WHERE dept_id = 1
+);

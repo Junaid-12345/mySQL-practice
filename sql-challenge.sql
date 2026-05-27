@@ -94,7 +94,14 @@ FROM employee_demographics AS demo
 INNER JOIN employee_salary AS salary
 	ON demo.employee_id = salary.employee_id
 INNER JOIN parks_departments AS pd
-	ON pd.department_id = salary.dept_id
+	ON pd.department_id = salary.dept_id;
+    
+-- #12. Return all employees whose salary is greater than the company average salary
+SELECT *
+FROM employee_salary WHERE salary > (SELECT AVG(salary) FROM employee_salary)
+-- #13. Find the employee(s) with the maximum age.
+
+
 
 
 
