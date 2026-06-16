@@ -1,0 +1,9 @@
+movie_id,title,rating,drama,comedy,action,gore,scifi,for_kids,cartoon,purchased,category
+1,"Monsters, Inc.",G,F,T,F,F,F,T,T,2006-03-06,family
+2,"The Godfather",R,F,F,T,T,F,F,F,2001-02-05,horror
+3,"Gone with the Wind",G,T,F,F,F,F,F,F,1999-11-20,drama
+4,"American Pie",R,F,T,F,F,F,F,F,2003-04-19,comedy
+5,"Nightmare on Elm Street",R,F,F,T,T,F,F,F,2003-04-19,horror
+6,Casablanca,PG,T,F,F,F,F,F,F,2001-02-05,drama
+7,"Big Adventure",PG,F,F,F,F,F,F,T,2005-02-27,NULL
+8,Paraskavedekatriaphobia,R,T,T,T,F,T,F,F,2000-06-10,scifi

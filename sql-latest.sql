@@ -72,6 +72,10 @@ FROM employee_demographics
 GROUP BY gender
 )AS t;
 -- WINDOW FUNCTION
+SELECT gender, AVG(salary) OVER(PARTITION BY gender)
+FROM employee_demographics AS demo
+INNER JOIN employee_salary AS sal
+	ON demo.employee_id = sal.employee_id;
 
 SELECT demo.last_name,demo.first_name,gender,salary, SUM(salary) OVER(PARTITION BY gender ORDER BY demo.employee_id) AS rolling_total
 FROM employee_demographics AS demo
